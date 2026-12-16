@@ -152,8 +152,8 @@ public abstract class AbstractSCIMService<UT extends SCIMUser<
                 .append("&client_secret=").append(formEncode(config.getClientSecret()));
         // append also username and password if and only if they're not blank
         if (passwordGrant) {
-            requestBuilder.append("&username=").append(config.getUsername())
-                    .append("&password=").append(SecurityUtil.decrypt(config.getPassword()));
+            requestBuilder.append("&username=").append(formEncode(config.getUsername()))
+                    .append("&password=").append(formEncode(SecurityUtil.decrypt(config.getPassword())));
         }
 
         String token = null;

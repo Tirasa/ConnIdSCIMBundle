@@ -101,4 +101,20 @@ class AccessTokenRequestTests {
         assertEquals("&client_id=my-client&client_secret=secret&username=user&password=pass", body);
         assertFalse(body.contains("grant_type"), body);
     }
+
+    @Test
+    void usernamePasswordFormEncoded() {
+        SCIMConnectorConfiguration config = configuration();
+        config.setUsername("us&r=+");
+        config.setPassword(new GuardedString("p&ss=+1".toCharArray()));
+
+        String token = new SCIMv2Client(config).getBearerToken(true);
+
+        assertEquals("abc123", token);
+        String body = requestBody.get();
+        // form-encoded, so a username or password with '&', '=' or '+' reaches the server intact
+        assertTrue(body.contains("&username=us%26r%3D%2B"), body);
+        assertTrue(body.contains("&password=p%26ss%3D%2B1"), body);
+        assertTrue(body.contains("&client_secret=s3cr%26t%3D%2B"), body);
+    }
 }
