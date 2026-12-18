@@ -63,7 +63,7 @@
   </ciManagement>
 
   <properties>
-    <connid.version>1.7.1.0</connid.version>
+    <connid.version>1.7.2.0</connid.version>
 
     <jackson.version>2.23.1</jackson.version>
     <cxf.version>4.2.5</cxf.version>
